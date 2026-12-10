@@ -159,10 +159,14 @@ export async function verse(value, language = 'en', reciter = 7) {
     audio: audioLink(item.audio?.url), audioSegments: item.audio?.segments || [],
     words: await Promise.all(words.map(async word => {
       const segments = (word.segments || []).map(compatibleSegment);
+      // A Quranic word can begin with a conjunction, preposition, or article.
+      // Use its stem for word-level details instead of reporting that prefix.
+      const lexicalSegment = segments.find(segment => segment.features.includes('STEM')) ||
+        segments.find(segment => segment.pos !== 'DET') || segments[0];
       const study = word.root ? await wordStudy(`${key}:${word.position}`, 1) : null;
       return {
         ...word,
-        ...morphologyFields(segments[0]),
+        ...morphologyFields(lexicalSegment),
         segments,
         lughat: study?.entries || []
       };

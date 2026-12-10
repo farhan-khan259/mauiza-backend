@@ -1,4 +1,3 @@
-import { dictionaryEntries } from './dictionaries.js';
 import { ayahContext } from './context.js';
 import express from 'express';
 import mongoose, { Schema } from 'mongoose';
@@ -241,14 +240,6 @@ export function registerStudyRoutes(router, { asHandler, roomFor, protect, write
 
   router.get('/rooms/:id/study/tafsirs', handle(async (_req, res) => {
     res.json(studyTafsirs);
-  }));
-
-  router.get('/rooms/:id/study/dictionaries', handle(async (req, res) => {
-    const address = typeof req.query.address === 'string' ? req.query.address : '';
-    if (!/^\d{1,3}:\d{1,3}:[1-9]\d{0,2}$/.test(address)) throw problem(400, 'Choose a valid word reference.');
-    const word = await wordStudy(address, 1);
-    if (!word) throw problem(404, 'Corpus data is unavailable for this word.');
-    res.json(await dictionaryEntries(word.root, text => translateText(text, 'en', 'ar')));
   }));
 
   router.get('/rooms/:id/study/word', handle(async (req, res, _room, _member, study) => {
