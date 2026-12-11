@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const data = JSON.parse(readFileSync(new URL('./asbab_all.json', import.meta.url), 'utf8'));
+const data = JSON.parse(readFileSync(new URL('./asbab_sahih_only_v2.json', import.meta.url), 'utf8'));
 const bySurah = new Map();
 for (const entry of data.entries) {
   if (!bySurah.has(entry.surah)) bySurah.set(entry.surah, []);
