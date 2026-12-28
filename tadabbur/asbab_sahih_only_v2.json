@@ -3982,9 +3982,9 @@
    "grading": [
     {
      "narrator": "Ibn Abbas",
-     "hadith_book_and_number": "Bukhari",
+     "hadith_book_and_number": "Bukhari 4927",
      "grade": "sahih",
-     "graded_by": "Bukhari-Muslim"
+     "graded_by": null
     }
    ],
    "sahih_status": "sahih"
