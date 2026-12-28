@@ -453,7 +453,7 @@ app.get('/api/prayer-times', async (req, res) => {
     const timings = Object.fromEntries(['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib'].map((name) => [name, String(data.timings[name] || '').split(' ')[0]]));
     timings.Dhuhr = addMinutesToPrayerTime(timings.Dhuhr, 5);
     timings.Isha = String(muslimWorldLeagueResult.data.timings.Isha || '').split(' ')[0];
-    const gregorian = data.date.gregorian;
+    const { gregorian, hijri } = data.date;
     let location = {};
     try {
       const locationResponse = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`, {
@@ -474,7 +474,8 @@ app.get('/api/prayer-times', async (req, res) => {
       method: 'Umm al-Qura, Makkah (Isha: Muslim World League)',
       date: `${gregorian.year}-${String(gregorian.month.number).padStart(2, '0')}-${String(gregorian.day).padStart(2, '0')}`,
       dateLabel: `${gregorian.weekday.en}, ${gregorian.day} ${gregorian.month.en} ${gregorian.year}`,
-      hijriDate: `${data.date.hijri.day} ${data.date.hijri.month.en} ${data.date.hijri.year}`,
+      hijri: { day: hijri.day, monthArabic: hijri.month.ar, year: hijri.year },
+      hijriDate: `${hijri.day} ${hijri.month.en} ${hijri.year}`,
       location
     } });
   } catch (error) {
