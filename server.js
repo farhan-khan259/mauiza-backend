@@ -69,7 +69,7 @@ app.get('/health', (_req, res) => {
 
 app.get('/api/geocode', async (req, res) => {
   const query = String(req.query.q || '').trim();
-  if (query.length < 2) return res.json({ data: [] });
+  if (!query) return res.json({ data: [] });
 
   const googleMapsApiKey = String(process.env.GOOGLE_MAPS_API_KEY || '').trim();
   if (!googleMapsApiKey) {
